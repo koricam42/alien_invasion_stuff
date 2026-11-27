@@ -11,12 +11,12 @@ import random
 from powerup import Powerup
 import pygame
 from settings import Settings
-# from game_stats import GameStats
+from game_stats import GameStats
 from ship import Ship
 from arsenal import ShipArsenal, EnemyArsenal
-# from alien import Alien
-# from alien_fleet import AlienFleet
-# from time import sleep
+from alien import Alien
+from alien_fleet import AlienFleet
+from time import sleep
 # from button import Button
 # from hud import HUD
 
@@ -41,7 +41,7 @@ class AlienInvasion:
             (self.settings.screen_w, self.settings.screen_h)
             )
         
-        # self.game_stats = GameStats(self)
+        self.game_stats = GameStats(self)
         # self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
@@ -53,11 +53,11 @@ class AlienInvasion:
         self.impact_sound.set_volume(0.7)
 
         self.ship = Ship(self, ShipArsenal(self))
-        # self.alien_fleet = AlienFleet(self)
-        # self.alien_fleet.create_fleet()
+        self.alien_fleet = AlienFleet(self)
+        self.alien_fleet.create_fleet()
 
         # self.play_button = Button(self, 'Play')
-        self.game_active = True # Changed fromalse to True due to lack of Play Button currently
+        self.game_active = True # Keeping as True due to lack of Play Button currently
 
     def run_game(self) -> None:
         """Starts and runs the game loop at a set frame rate"""
@@ -69,12 +69,12 @@ class AlienInvasion:
                 self.EnemyArsenal.spawn_test_bullet()
                 self.EnemyArsenal.update()
                 self._check_test_collisons()
-                # self.alien_fleet.update_fleet() 
-                # self._check_collisons()
+                self.alien_fleet.update_fleet() 
+                self._check_collisons()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
 
-    def _check_test_collisons(self) -> None: # TEMP METHOD FOR MONITORING FEATURE FUNCTIONALITY
+    def _check_test_collisons(self) -> None: # TO BE REMOVED SOON
         """Checks for collisons between the ship and the falling enemy bullets or the ship and the powerup to be obtained"""
 
         if pygame.sprite.spritecollideany(self.ship, self.EnemyArsenal.arsenal):
@@ -111,46 +111,46 @@ class AlienInvasion:
                 self.powerups.remove(powerup)
 
 
-    # def _check_collisons(self) -> None:
-    #     """Checks for collisions between the ship, aliens, and projectiles"""
-    #     if self.ship.check_collisions(self.alien_fleet.fleet):
-    #         self._check_game_status()
-    #         # Subtract one life if possible
+    def _check_collisons(self) -> None:
+        """Checks for collisions between the ship, aliens, and projectiles"""
+        if self.ship.check_collisions(self.alien_fleet.fleet):
+            self._check_game_status()
+            # Subtract one life if possible
 
-    #     # check collisions for alien and bottom of screen
-    #     if self.alien_fleet.check_fleet_bottom():
-    #         self._check_game_status()
+        # check collisions for alien and bottom of screen
+        if self.alien_fleet.check_fleet_bottom():
+            self._check_game_status()
             
-    #     # check collisons of projectiles and aliens
-    #     collisions = self.alien_fleet.check_collisons(self.ship.arsenal.arsenal)
-    #     if collisions:
-    #         self.impact_sound.play()
-    #         self.impact_sound.fadeout(500)
-    #         self.game_stats.update(collisions)
-    #         self.HUD.update_scores()
+        # check collisons of projectiles and aliens
+        collisions = self.alien_fleet.check_collisons(self.ship.arsenal.arsenal)
+        if collisions:
+            self.impact_sound.play()
+            self.impact_sound.fadeout(500)
+            # self.game_stats.update(collisions)
+            # self.HUD.update_scores()
         
-    #     if self.alien_fleet.check_destroyed_status():
-    #         self._reset_level()
-    #         self.settings.increase_difficulty()
-    #         # update game stats level
-    #         self.game_stats.update_level()
-    #         # update HUD view
-    #         self.HUD.update_level()
+        if self.alien_fleet.check_destroyed_status():
+            self._reset_level()
+            self.settings.increase_difficulty()
+            # self.game_stats.update_level()
+            # self.HUD.update_level()
 
-    # def _check_game_status(self) -> None:
-    #     """Checks if the player has any lives left and updates the game state accordingly"""
-    #     if self.game_stats.ships_left > 0:
-    #         self.game_stats.ships_left -= 1
-    #         self._reset_level()
-    #         sleep(0.5)
-    #     else:
-    #         self.game_active = False
+    def _check_game_status(self) -> None:
+        """Checks if the player has any lives left and updates the game state accordingly"""
+        if self.game_stats.ships_left > 0:
+            self.game_stats.ships_left -= 1
+            self._reset_level()
+            sleep(0.5)
+        else:
+            self.game_active = False
      
-    # def _reset_level(self) -> None: 
-    #     """Resets the level by clearing the arsenal and alien fleet, and creating a new fleet"""
-    #     self.ship.arsenal.arsenal.empty()
-    #     self.alien_fleet.fleet.empty()
-    #     self.alien_fleet.create_fleet()
+    def _reset_level(self) -> None: 
+        """Resets the level by clearing the arsenal and alien fleet, and creating a new fleet"""
+        self.ship.arsenal.arsenal.empty()
+        self.EnemyArsenal.arsenal.empty()
+        self.powerups.empty()
+        self.alien_fleet.fleet.empty()  
+        self.alien_fleet.create_fleet()
 
     # def restart_game(self) -> None:
     #     """Restarts the game by reinitializing dynamic settings, resetting stats, and centering the ship""" 
@@ -169,7 +169,7 @@ class AlienInvasion:
         for powerup in self.powerups.sprites():
             powerup.draw_powerup()
         self.EnemyArsenal.draw()
-        # self.alien_fleet.draw()
+        self.alien_fleet.draw()
         # self.HUD.draw()
 
         # if not self.game_active:
