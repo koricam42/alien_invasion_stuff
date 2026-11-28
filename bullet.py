@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from alien_invasion import AlienInvasion
+    from alien import Alien
 
 class Bullet(Sprite):
     """Class that manages fired bullets from the players ship"""
@@ -56,13 +57,12 @@ class Bullet(Sprite):
 class EnemyBullet(Sprite):
     """Class that manages fired bullets from the alien fleet"""
 
-    def __init__(self, game: 'AlienInvasion', x, y) -> None: # Temp replace alien with x,y coord for testing, add back later
+    def __init__(self, game: 'AlienInvasion', alien: 'Alien') -> None:
         """Initalizes a bullet object at the current midbottom position
 
         Args:
             game (AlienInvasion): Reference to the active alien invasion instance
-            x (int): The x coordinate of the enemy bullet.    
-            y (int): The y coordinate of the enemy bullet.
+            alien (Alien): The alien sprite the fires the bullet
         """
 
         super().__init__()
@@ -74,7 +74,7 @@ class EnemyBullet(Sprite):
 
         self.rect = self.image.get_rect()
 
-        self.rect.midbottom = (x, y) # alien.rect.midbottom replaced with x,y for testing, add back later
+        self.rect.midtop = alien.rect.midbottom
         self.y = float(self.rect.y)
     
     def update(self) -> None:

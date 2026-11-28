@@ -85,14 +85,17 @@ class EnemyArsenal:
         self.settings = game.settings
         self.arsenal = pygame.sprite.Group()
 
-    def spawn_test_bullet(self) -> None:
-        """Spawns a test bullet at a random top position for testing"""
+    def fire_bullet(self) -> None: 
+        """Fires a bullet from a random active alien in the fleet"""
+        
+        aliens = self.game.alien_fleet.fleet.sprites()
+
+        if len(self.arsenal) >= self.settings.enemy_bullet_amount:
+            return
 
         if random.randint(0, 100) <= 2:
-            x = random.randint(0, self.settings.screen_w)
-            y = 0
-            new_bullet = EnemyBullet(self.game, x, y)
-
+            alien_shooter = random.choice(aliens)
+            new_bullet = EnemyBullet(self.game, alien_shooter)
             self.arsenal.add(new_bullet)
 
     def update(self) -> None:

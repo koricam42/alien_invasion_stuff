@@ -66,7 +66,7 @@ class AlienInvasion:
             if self.game_active:
                 self.ship.update()
                 self._update_powerups()
-                self.EnemyArsenal.spawn_test_bullet()
+                self.EnemyArsenal.fire_bullet()
                 self.EnemyArsenal.update()
                 self._check_test_collisons()
                 self.alien_fleet.update_fleet() 
