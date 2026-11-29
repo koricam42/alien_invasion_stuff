@@ -68,32 +68,11 @@ class AlienInvasion:
                 self._update_powerups()
                 self.EnemyArsenal.fire_bullet()
                 self.EnemyArsenal.update()
-                self._check_test_collisons()
+                self._check_powerup_collisons()
                 self.alien_fleet.update_fleet() 
                 self._check_collisons()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
-
-    def _check_test_collisons(self) -> None: # TO BE REMOVED SOON
-        """Checks for collisons between the ship and the falling enemy bullets or the ship and the powerup to be obtained"""
-
-        if pygame.sprite.spritecollideany(self.ship, self.EnemyArsenal.arsenal):
-            print("Ship Hit! Test Collison Successful.")
-
-            self.EnemyArsenal.arsenal.empty()
-            self.ship.arsenal.arsenal.empty()
-            self.ship._center_ship()
-
-        caught_powerup = pygame.sprite.spritecollideany(self.ship, self.powerups)
-        if caught_powerup:
-            if caught_powerup.type == 'shield':
-                print("Shield powerup aquired! (Effect TBA)")
-                
-            else:
-                self.ship.arsenal.fire_mode = caught_powerup.type
-                print(f"You obtained a {caught_powerup.type} ability!")
-
-            caught_powerup.kill()
 
     def _update_powerups(self) -> None:
         """Spawns random falling powerups and updates their position"""
@@ -113,15 +92,19 @@ class AlienInvasion:
 
     def _check_collisons(self) -> None:
         """Checks for collisions between the ship, aliens, and projectiles"""
+        hit_alien = pygame.sprite.spritecollideany(self.ship, self.alien_fleet.fleet)
+        if hit_alien:
+            self._check_game_status()
+
         if self.ship.check_collisions(self.alien_fleet.fleet):
             self._check_game_status()
-            # Subtract one life if possible
 
-        # check collisions for alien and bottom of screen
+        self._check_enemy_bullet_collisons()
+        self._check_powerup_collisons()
+
         if self.alien_fleet.check_fleet_bottom():
             self._check_game_status()
             
-        # check collisons of projectiles and aliens
         collisions = self.alien_fleet.check_collisons(self.ship.arsenal.arsenal)
         if collisions:
             self.impact_sound.play()
@@ -135,13 +118,37 @@ class AlienInvasion:
             # self.game_stats.update_level()
             # self.HUD.update_level()
 
+    def _check_enemy_bullet_collisons(self) -> None:
+        """Manages impacts between enemy return fire and the playerss ship"""
+        hit_bullet = pygame.sprite.spritecollideany(self.ship, self.EnemyArsenal.arsenal)
+        if hit_bullet:
+            hit_bullet.kill()
+            self._check_game_status()
+
+    def _check_powerup_collisons(self) -> None:
+        """Checks if the ship caught a powerup and applies its effects"""
+        caught_powerup = pygame.sprite.spritecollideany(self.ship, self.powerups)
+        if caught_powerup:
+            if caught_powerup.type == 'shield':
+                self.ship.activate_shield
+                print("Shield activated!")
+            else:
+                self.ship.arsenal.fire_mode = caught_powerup.type
+                print(f"You obtained a {caught_powerup.type} ability!")
+
+            caught_powerup.kill()
+
     def _check_game_status(self) -> None:
         """Checks if the player has any lives left and updates the game state accordingly"""
         if self.game_stats.ships_left > 0:
             self.game_stats.ships_left -= 1
+            print(f'Ship Hit! Lives remaining: {self.game_stats.ships_left}')
+            self.ship.arsenal.fire_mode = 'normal'
+            self.ship._center_ship()
             self._reset_level()
             sleep(0.5)
         else:
+            print("Game Over!")
             self.game_active = False
      
     def _reset_level(self) -> None: 
