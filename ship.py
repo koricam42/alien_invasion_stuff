@@ -26,19 +26,24 @@ class Ship:
         self.settings = game.settings
         self.screen = game.screen
         self.boundaries = self.screen.get_rect()
+
+        self.shield_active = False
         
         self.image = pygame.image.load(self.settings.ship_file)
         self.image = pygame.transform.scale(self.image, (self.settings.ship_w, self.settings.ship_h))
 
         self.rect = self.image.get_rect()
         self._center_ship()
-        self.moving_left = False
+        self.moving_left = False    
         self.x = float(self.rect.x)
         self.arsenal = arsenal
 
     def _center_ship(self):
+        """Centers the ship at the bottom of the screen"""
         self.rect.midbottom = self.boundaries.midbottom
+        self.x = float(self.rect.x)
         self.moving_right = False
+        self.moving_left = False
 
     def update(self) -> None:
         """
@@ -58,11 +63,23 @@ class Ship:
 
         self.rect.x = self.x
 
+    def activate_shield(self) -> None:
+        """Activates the protective shield around the ship"""
+        self.shield_active = True
+
+    def deactivate_shield(self) -> None:
+        """Deactivates the protective shield around the ship"""
+        self.shield_active = False
+
     def draw(self) -> None:
-        """Draws the arsenals bullets with the ship at current location
-        """
+        """Draws the arsenals bullets with the ship at current location"""
         self.arsenal.draw()
         self.screen.blit(self.image, self.rect)
+
+        if self.shield_active:
+            radius = (max(self.rect.width, self.rect.height) // 2 + self.settings.shield_padding)
+
+            pygame.draw.circle(self.screen, self.settings.shield_color, self.rect.center, radius, self.settings.shield_thickness)
 
     def fire(self) -> bool:
         """Attempts to fire a bullet from the arsenal
@@ -77,4 +94,5 @@ class Ship:
             self._center_ship()
             return True
         return False
+
 

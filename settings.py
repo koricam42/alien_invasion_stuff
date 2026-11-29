@@ -38,6 +38,11 @@ class Settings:
         self.fleet_direction = 1  
         self.powerup_drop_speed = 2.0
 
+        self.shield_color = (255, 0, 0)
+        self.shield_thickness = 3
+        self.shield_padding = 8
+        
+
         self.button_w =  200
         self.button_h = 50
         self.button_color = (0,135,50)

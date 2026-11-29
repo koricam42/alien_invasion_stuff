@@ -94,7 +94,14 @@ class AlienInvasion:
         """Checks for collisions between the ship, aliens, and projectiles"""
         hit_alien = pygame.sprite.spritecollideany(self.ship, self.alien_fleet.fleet)
         if hit_alien:
-            self._check_game_status()
+            if self.ship.shield_active:
+                hit_alien.kill()
+                self.ship.deactivate_shield()
+                self.impact_sound.play()
+                self.impact_sound.fadeout(500)
+                print("Shield absorbed a hit!")
+            else:
+                self._check_game_status()
 
         if self.ship.check_collisions(self.alien_fleet.fleet):
             self._check_game_status()
@@ -123,14 +130,20 @@ class AlienInvasion:
         hit_bullet = pygame.sprite.spritecollideany(self.ship, self.EnemyArsenal.arsenal)
         if hit_bullet:
             hit_bullet.kill()
-            self._check_game_status()
+            if self.ship.shield_active:
+                self.ship.deactivate_shield()
+                self.impact_sound.play()
+                self.impact_sound.fadeout(500)
+                print("Enemy return fire absorbed!")
+            else:
+                self._check_game_status()
 
     def _check_powerup_collisons(self) -> None:
         """Checks if the ship caught a powerup and applies its effects"""
         caught_powerup = pygame.sprite.spritecollideany(self.ship, self.powerups)
         if caught_powerup:
             if caught_powerup.type == 'shield':
-                self.ship.activate_shield
+                self.ship.activate_shield()
                 print("Shield activated!")
             else:
                 self.ship.arsenal.fire_mode = caught_powerup.type
@@ -144,6 +157,7 @@ class AlienInvasion:
             self.game_stats.ships_left -= 1
             print(f'Ship Hit! Lives remaining: {self.game_stats.ships_left}')
             self.ship.arsenal.fire_mode = 'normal'
+            self.ship.deactivate_shield()
             self.ship._center_ship()
             self._reset_level()
             sleep(0.5)
