@@ -43,7 +43,7 @@ class Alien(Sprite):
         self.x = float(self.rect.x)
 
     def update(self) -> None:
-        """"""
+        """Moves the alien horizontally based on fleet speed and direction """
         temp_speed = self.settings.fleet_speed
 
         self.x += temp_speed * self.fleet.fleet_direction
@@ -51,13 +51,12 @@ class Alien(Sprite):
         self.rect.y = self.y
 
     def check_edges(self):
-        """"""
+        """Returns true if the alien hits the edges of the screen"""
         return (self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
         
       
     def draw_alien(self) -> None:
-        """Draws the alien onto the screen
-        """
+        """Draws the alien onto the screen"""
         self.screen.blit(self.image, self.rect)
 
         if self.charge_timer > 0:

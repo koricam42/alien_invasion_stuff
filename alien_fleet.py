@@ -1,3 +1,10 @@
+"""
+Name: Alien Fleet
+Author: Jordan Mensah
+Purpose: Manages the creation, movement, collisions, and rendering of the alien fleet
+Date: 11/29/26
+Source Code: https://courses.cscc.edu/ultra/courses/_238744_1/assessment/_28741609_1/overview?linkContentId=_28741609_1&courseId=_238744_1
+"""
 import pygame
 from alien import Alien
 from typing import TYPE_CHECKING
@@ -9,6 +16,7 @@ if TYPE_CHECKING:
 class AlienFleet:
 
     def __init__(self, game: 'AlienInvasion') -> None:
+        """Initalizes the fleet sprite group, movement settings, and starting formation"""
         self.game = game
         self.settings = game.settings
         self.fleet = pygame.sprite.Group()
@@ -19,6 +27,7 @@ class AlienFleet:
 
  
     def create_fleet(self) -> None:
+        """Calculates fleet dimensions and builds the beginning fleet formation"""
         alien_w = self.settings.alien_w
         alien_h = self.settings.alien_h
         screen_w = self.settings.screen_w
@@ -31,6 +40,7 @@ class AlienFleet:
         self._create_rectangle_fleet(alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset)
 
     def _create_rectangle_fleet(self, alien_w, alien_h, fleet_w, fleet_h, x_offset, y_offset):
+        """Spawns the aliens in a rectangular grid area across the upper screen"""
         for row in range(fleet_h):
             for col in range(fleet_w):
                 current_x = alien_w * col + x_offset
@@ -40,6 +50,7 @@ class AlienFleet:
                 self._create_alien(current_x, current_y)
 
     def calculate_offsets(self, alien_w, alien_h, screen_w, fleet_w, fleet_h):
+        """Calculates x and y margins to center the fleet within the top half of the screen"""
         half_screen = self.settings.screen_h // 2  
 
         fleet_horizontal_space = fleet_w * alien_w
@@ -52,7 +63,8 @@ class AlienFleet:
 
 
 
-    def calculate_fleet_size(self, alien_w, screen_w, alien_h, screen_h): # Tuple of Int, TBA
+    def calculate_fleet_size(self, alien_w, screen_w, alien_h, screen_h): 
+        """Calculates how many columns and rows of aliens fits on screen"""
         fleet_w = (screen_w//alien_w)
         fleet_h = ((screen_h /2)//alien_h)
 
@@ -69,11 +81,13 @@ class AlienFleet:
         return int(fleet_w), int(fleet_h) 
 
     def _create_alien(self, current_x: int, current_y:int) -> None:
+        """Creates a single alien at a set coordinate and adds it to the fleet"""
         new_alien = Alien(self, current_x, current_y)
 
         self.fleet.add(new_alien)
 
     def _check_fleet_edges(self):
+        """Drops the alien fleet and reverses direction in any alien hits a screen edge"""
         alien: Alien
         for alien in self.fleet:
             if alien.check_edges():
@@ -82,23 +96,28 @@ class AlienFleet:
                 break
 
     def _drop_alien_fleet(self) -> None:
+        """Moves every alien in the fleet downward by the set drop speed"""
         for alien in self.fleet:
             alien.y += self.fleet_drop_speed # The rect here breaks the drop, I forgot to add it and it worked originally!
 
 
     def update_fleet(self) -> None:
+        """Checks the edges of the screen and updates the position of all the aliens"""
         self._check_fleet_edges()
         self.fleet.update()
 
     def draw(self) -> None:
+        """Draws all the aliens in the fleet to the screen"""
         alien: 'Alien'
         for alien in self.fleet:
             alien.draw_alien()
 
     def check_collisons(self, other_group) -> None:
+        """Checks for collisons between the fleet and another sprite group"""
         return pygame.sprite.groupcollide(self.fleet, other_group, True, True)
 
     def check_fleet_bottom(self) -> None:
+        """Returns true if an alien has reached the bottom of the screen"""
         alien: Alien
         for alien in self.fleet:
             if alien.rect.bottom >= self.settings.screen_h:
@@ -106,4 +125,5 @@ class AlienFleet:
         return False
 
     def check_destroyed_status(self) -> None:
+        """Returns true if all aliens in the fleet have been destroyed"""
         return not self.fleet
