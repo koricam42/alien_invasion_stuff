@@ -90,13 +90,19 @@ class EnemyArsenal:
         
         aliens = self.game.alien_fleet.fleet.sprites()
 
+        for alien in aliens:
+            if alien.update_charge():
+                new_bullet = EnemyBullet(self.game, alien)
+                self.arsenal.add(new_bullet)
+
+
         if len(self.arsenal) >= self.settings.enemy_bullet_amount:
             return
 
         if random.randint(0, 100) <= 2:
             alien_shooter = random.choice(aliens)
-            new_bullet = EnemyBullet(self.game, alien_shooter)
-            self.arsenal.add(new_bullet)
+            if alien_shooter.charge_timer == 0:
+                alien_shooter.charge_timer = self.settings.enemy_charge_time
 
     def update(self) -> None:
         """Updates position of bullets and remove bullets that went offscreen"""

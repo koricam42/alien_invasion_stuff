@@ -41,7 +41,9 @@ class Settings:
         self.shield_color = (255, 0, 0)
         self.shield_thickness = 3
         self.shield_padding = 8
-        
+
+        self.enemy_charge_time = 40
+        self.enemy_charge_color = (255, 90, 40)
 
         self.button_w =  200
         self.button_h = 50
@@ -67,8 +69,8 @@ class Settings:
         self.bullet_w = 25
         self.bullet_h = 80
 
-        self.fleet_speed = 2
-        self.fleet_drop_speed = 40
+        self.fleet_speed = 1.5
+        self.fleet_drop_speed = 25
         self.alien_points = 50
 
     def increase_difficulty(self) -> None:

@@ -27,6 +27,8 @@ class Alien(Sprite):
         self.screen = fleet.game.screen
         self.boundaries = fleet.game.screen.get_rect()
         self.settings = fleet.game.settings
+        self.charging = False
+        self.charge_timer = 0
 
         self.image = pygame.image.load(self.settings.alien_file)
         self.image = pygame.transform.scale(
@@ -41,6 +43,7 @@ class Alien(Sprite):
         self.x = float(self.rect.x)
 
     def update(self) -> None:
+        """"""
         temp_speed = self.settings.fleet_speed
 
         self.x += temp_speed * self.fleet.fleet_direction
@@ -48,6 +51,7 @@ class Alien(Sprite):
         self.rect.y = self.y
 
     def check_edges(self):
+        """"""
         return (self.rect.right >= self.boundaries.right or self.rect.left <= self.boundaries.left)
         
       
@@ -55,4 +59,15 @@ class Alien(Sprite):
         """Draws the alien onto the screen
         """
         self.screen.blit(self.image, self.rect)
+
+        if self.charge_timer > 0:
+            pygame.draw.rect(self.screen, self.settings.enemy_charge_color, self.rect, 2)
     
+    def update_charge(self) -> bool:
+        """Iterates the charge countdown and returns true on fire"""
+        if self.charge_timer <= 0:
+            return False
+        
+        self.charge_timer -= 1
+        return self.charge_timer == 0
+
