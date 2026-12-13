@@ -42,7 +42,6 @@ class AlienInvasion:
             )
         
         self.game_stats = GameStats(self)
-        self.HUD = HUD(self)
         self.running = True
         self.clock = pygame.time.Clock()
 
@@ -53,6 +52,7 @@ class AlienInvasion:
         self.impact_sound.set_volume(0.7)
 
         self.ship = Ship(self, ShipArsenal(self))
+        self.HUD = HUD(self) 
         self.alien_fleet = AlienFleet(self)
         # self.alien_fleet.create_fleet() - Removed for now
 
@@ -97,6 +97,7 @@ class AlienInvasion:
             if self.ship.shield_active:
                 hit_alien.kill()
                 self.ship.deactivate_shield()
+                self.HUD.update_status()
                 self.impact_sound.play()
                 self.impact_sound.fadeout(500)
                 print("Shield absorbed a hit!")
@@ -132,6 +133,7 @@ class AlienInvasion:
             hit_bullet.kill()
             if self.ship.shield_active:
                 self.ship.deactivate_shield()
+                self.HUD.update_status()
                 self.impact_sound.play()
                 self.impact_sound.fadeout(500)
                 print("Enemy return fire absorbed!")
@@ -149,6 +151,7 @@ class AlienInvasion:
                 self.ship.arsenal.fire_mode = caught_powerup.type
                 print(f"You obtained a {caught_powerup.type} ability!")
 
+            self.HUD.update_status()
             caught_powerup.kill()
 
     def _check_game_status(self) -> None:
@@ -158,6 +161,7 @@ class AlienInvasion:
             print(f'Ship Hit! Lives remaining: {self.game_stats.ships_left}')
             self.ship.arsenal.fire_mode = 'normal'
             self.ship.deactivate_shield()
+            self.HUD.update_status()
             self.ship._center_ship()
             self._reset_level()
             sleep(0.5)
@@ -181,6 +185,7 @@ class AlienInvasion:
         self.HUD.update_level()
         self.ship.arsenal.fire_mode = 'normal'
         self.ship.deactivate_shield()
+        self.HUD.update_status()
         self._reset_level()
         self.ship._center_ship()
         self.game_active = True

@@ -1,20 +1,21 @@
 """
 Name: Heads Up Display
 Author: Jordan Mensah
-Purpose: Defines the button that starts the game
-Date: 11/8/26
-Source Code: N/A
+Purpose: Defines the head up display for the game, including score, level, and ship status
+Date: 12/12/26
+Source Code: https://courses.cscc.edu/ultra/courses/_238744_1/assessment/_28741609_1/overview?linkContentId=_28741609_1&courseId=_238744_1
 """
 import pygame.font
-# from alien_invasion import AlienInvasion
-# from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING
 
-# if TYPE_CHECKING:
+if TYPE_CHECKING:
+    from alien_invasion import AlienInvasion
+
 
 class HUD:
     """Class to manage the heads up display for the game"""
 
-    def __init__(self, game) -> None:
+    def __init__(self, game: 'AlienInvasion') -> None:
         """Function to initialize the HUD with the game instance"""
         self.game = game
         self.settings = game.settings
@@ -23,10 +24,12 @@ class HUD:
         self.game_stats = game.game_stats
         self.font = pygame.font.Font(self.settings.font_file,
             self.settings.HUD_font_size)
-        self.padding = 20
+        self.padding = self.settings.HUD_padding
+        self.line_spacing = self.settings.hud_line_spacing
         self.update_scores()
         self._setup_life_image()
         self.update_level()
+        self.update_status()
 
     def _setup_life_image(self) -> None:
         """Sets up the life image for the HUD"""
@@ -76,6 +79,32 @@ class HUD:
         self.level_rect.left = self.padding
         self.level_rect.top = self.life_rect.bottom + self.padding
 
+    def update_status(self) -> None:
+        """Updatess indicators for the ship's status for the shield and firing mode"""
+        self._update_weapon()
+        self._update_shield()
+
+    def _update_weapon(self) -> None:
+        """Renders players active firing mode"""
+        fire_mode = self.game.ship.arsenal.fire_mode
+        color = (self.settings.hud_spread_color if fire_mode == 'spread' else self.settings.text_color)
+        weapon_str = f'Weapon: {fire_mode.title()}'
+        self.weapon_image = self.font.render(weapon_str, True, color, None)
+        self.weapon_rect = self.weapon_image.get_rect()
+        self.weapon_rect.right = self.boundaries.centerx - self.padding
+        self.weapon_rect.top = self.hi_score_rect.bottom + self.line_spacing
+
+    def _update_shield(self) -> None:
+        """Renders whether players shield is active or not"""
+        shield_active = self.game.ship.shield_active
+        status = 'Active' if shield_active else 'Inactive'
+        color = (self.settings.hud_spread_color if shield_active else self.settings.hud_inactive_color)
+        shield_str = f'Shield: {status}'
+        self.shield_image = self.font.render(shield_str, True, color, None)
+        self.shield_rect = self.shield_image.get_rect()
+        self.shield_rect.left = self.boundaries.centerx + self.padding
+        self.shield_rect.top = self.hi_score_rect.bottom + self.line_spacing
+
     def _draw_lives(self) -> None:
         """Draws the life images to the screen"""
         current_x = self.padding
@@ -90,4 +119,6 @@ class HUD:
         self.screen.blit(self.max_score_image, self.max_score_rect)
         self.screen.blit(self.hi_score_image, self.hi_score_rect)
         self.screen.blit(self.level_image, self.level_rect)
+        self.screen.blit(self.weapon_image, self.weapon_rect)
+        self.screen.blit(self.shield_image, self.shield_rect)
         self._draw_lives()

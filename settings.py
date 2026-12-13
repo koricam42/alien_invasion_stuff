@@ -42,6 +42,8 @@ class Settings:
         self.shield_thickness = 3
         self.shield_padding = 8
 
+       
+
         self.enemy_charge_time = 40
         self.enemy_charge_color = (255, 90, 40)
 
@@ -50,8 +52,13 @@ class Settings:
         self.button_color = (0,135,50)
 
         self.text_color = (255,255,255)
+        self.hud_spread_color = (255, 215, 0)
+        self.hud_inactive_color = (100, 100, 100)
+
         self.button_font_size = 48
         self.HUD_font_size = 20
+        self.HUD_padding = 20
+        self.hud_line_spacing = 10
         self.font_file = Path.cwd() / 'Assets' / 'Fonts' / 'Silkscreen' /'Audiowide-Regular.ttf'
 
     def initialize_dynamic_settings(self) -> None:
