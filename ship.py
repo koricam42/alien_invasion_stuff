@@ -53,8 +53,7 @@ class Ship:
         self.arsenal.update_arsenal()
 
     def _update_ship_movement(self) -> None:
-        """Moves ship left or right while keeping it within screen boundaries
-        """
+        """Moves ship left or right while keeping it within screen boundaries"""
         temp_speed = self.settings.ship_speed
         if self.moving_right and self.rect.right <  self.boundaries.right:
             self.x += temp_speed
@@ -89,7 +88,7 @@ class Ship:
         """
         return self.arsenal.fire_bullet()
 
-    def check_collisions(self, other_group) -> None:
+    def check_collisions(self, other_group) -> bool:
         if pygame.sprite.spritecollideany(self, other_group):
             self._center_ship()
             return True

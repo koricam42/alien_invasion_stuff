@@ -50,7 +50,7 @@ class ShipArsenal:
         for bullet in self.arsenal.sprites():
             bullet.draw_bullet()
 
-    def fire_bullet(self): # Split firing modes into seperate methods later
+    def fire_bullet(self):  
         """Fires a bullet(s) depending on current firing mode
         Returns:
             bool: True if bullet was created/fired, False otherwise

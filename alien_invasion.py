@@ -87,7 +87,7 @@ class AlienInvasion:
 
     def _update_powerups(self) -> None:
         """Spawns random falling powerups and updates their position"""
-        if random.randint(1, 1000) <= 5:
+        if random.randint(1, 1000) <= 20: # Revert to 5 when testing is done
             x = random.randint(0, self.settings.screen_w - self.settings.powerup_w)
 
             new_powerup = Powerup(self, x)

@@ -14,10 +14,9 @@ if TYPE_CHECKING:
     from alien_fleet import AlienFleet
 
 class Alien(Sprite):
-    """Class that manages fired bullets from the players ship
-    """
+    """Class to represent a single alien in the fleet"""
     def __init__(self, fleet: 'AlienFleet', x: float, y: float) -> None:
-        """Initalizes a bullet object at the current midtop position
+        """Initializes the alien and sets its starting position
 
         Args:
             game (AlienInvasion): Reference to the active alien invasion instance

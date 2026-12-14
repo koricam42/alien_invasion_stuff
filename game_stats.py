@@ -5,7 +5,7 @@ Purpose: Holds the game statistics and handles saving and loading scores
 Date: 10/25/26
 Source Code: https://courses.cscc.edu/ultra/courses/_238744_1/assessment/_28741609_1/overview?linkContentId=_28741609_1&courseId=_238744_1
 """
-# from pathlib import Path
+from pathlib import Path
 import json
 
 from typing import TYPE_CHECKING
@@ -34,7 +34,7 @@ class GameStats():
         else:
             self.hi_score = 0
             self.save_scores()
-            # save the file
+            
 
     def save_scores(self) -> None:
         """Saves the current high score to the scores file"""
@@ -55,24 +55,21 @@ class GameStats():
      
     def update(self, collisions) -> None:
         """Updates the game statistics based on collisions"""
-        # update score
         self._update_score(collisions) 
-        # update max score
         self._update_max_score()
-        # update hi-score
         self._update_hi_score()
 
     def _update_max_score(self) -> None:
         """Updates the max score if the current score exceeds it"""
         if self.score > self.max_score:
             self.max_score = self.score
-        # print(f"Max: {self.max_score})")
+        print(f"Max: {self.max_score})")
 
     def _update_hi_score(self) -> None:
         """Updates the high score if the current score exceeds it"""
         if self.score > self.hi_score:
             self.hi_score = self.score
-        # print(f"Max: {self.hi_score})")
+        print(f"Max: {self.hi_score})")
 
     def _update_score(self, collisions) -> None:
         """"Updates the score based on the number of aliens hit
@@ -84,7 +81,7 @@ class GameStats():
         for aliens in collisions.values():
             self.score += self.settings.alien_points * len(aliens)
 
-        # print(f"Basic: {self.score}")
+        print(f"Basic: {self.score}")
 
     def update_level(self) -> None:
         """Increases the level by 1"""

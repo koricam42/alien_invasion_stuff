@@ -1,4 +1,4 @@
-[!(![Video Thumbnail](Assets/images/videothumb.png))](https://www.youtube.com/watch?v=xNG-yW2NV2U)
+[!(![Video Thumbnail](Assets/images/videothumb.png))](https://www.youtube.com/watch?v=gZNw59D4aDk)
 # Click Thumbnail To Watch Video
 # Final Project - Milestone 1 Mechanics
 
@@ -27,3 +27,4 @@ A customized space invaders style game called alien invasion. For Track 1 Milest
 * [Python Online Textbook](https://learning.oreilly.com/library/view/python-crash-course/9781098156664/)
 * [Milestone 2 Project Video](https://www.youtube.com/watch?v=xNG-yW2NV2U)
 * [Milestone 1 Project Video](https://www.youtube.com/watch?v=W0y6rxN600M)
+* [Final Milestone Project Video](https://www.youtube.com/watch?v=gZNw59D4aDk)

@@ -66,10 +66,10 @@ class Settings:
         }
 
         self.powerup_weights = {
-            'spread': 38,
-            'shield': 38    ,  
-            'extra_life': 2,
-            'slow_time': 22
+            'spread': 38, 
+            'shield': 38,   
+            'extra_life': 2, 
+            'slow_time': 22 
         }
 
         self.time_slow_duration = self.FPS * 5

@@ -98,7 +98,7 @@ class AlienFleet:
     def _drop_alien_fleet(self) -> None:
         """Moves every alien in the fleet downward by the set drop speed"""
         for alien in self.fleet:
-            alien.y += self.fleet_drop_speed # The rect here breaks the drop, I forgot to add it and it worked originally!
+            alien.y += self.fleet_drop_speed 
 
 
     def update_fleet(self) -> None:
@@ -112,11 +112,11 @@ class AlienFleet:
         for alien in self.fleet:
             alien.draw_alien()
 
-    def check_collisons(self, other_group) -> None:
+    def check_collisons(self, other_group) -> dict: 
         """Checks for collisons between the fleet and another sprite group"""
         return pygame.sprite.groupcollide(self.fleet, other_group, True, True)
 
-    def check_fleet_bottom(self) -> None:
+    def check_fleet_bottom(self) -> bool:
         """Returns true if an alien has reached the bottom of the screen"""
         alien: Alien
         for alien in self.fleet:
@@ -124,6 +124,6 @@ class AlienFleet:
                 return True
         return False
 
-    def check_destroyed_status(self) -> None:
+    def check_destroyed_status(self) -> bool:
         """Returns true if all aliens in the fleet have been destroyed"""
         return not self.fleet
