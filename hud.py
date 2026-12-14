@@ -30,6 +30,7 @@ class HUD:
         self._setup_life_image()
         self.update_level()
         self.update_status()
+        self._setup_pause_screen()
 
     def _setup_life_image(self) -> None:
         """Sets up the life image for the HUD"""
@@ -38,7 +39,29 @@ class HUD:
             (self.settings.ship_w, self.settings.ship_h))
         self.life_rect = self.life_image.get_rect()
 
-    def update_scores(  self) -> None:
+    def _setup_pause_screen(self) -> None:
+        """Sets up the pause screen for the HUD"""
+        self.pause_overlay = pygame.Surface((self.settings.screen_w, self.settings.screen_h), pygame.SRCALPHA)
+
+        self.pause_overlay.fill(self.settings.pause_color)
+
+        pause_font = pygame.font.Font(self.settings.font_file, self.settings.pause_font_size)
+        
+        self.pause_title = pause_font.render('PAUSED', True, (255, 255, 255))
+
+        self.pause_title_rect = self.pause_title.get_rect(center=self.boundaries.center)
+
+        self.pause_hint = self.font.render('Press P to Resume', True, (255, 255, 255))
+
+        self.pause_hint_rect = self.pause_hint.get_rect(midtop=(self.boundaries.centerx, self.pause_title_rect.bottom + self.padding))
+
+    def draw_pause_screen(self) -> None:
+        """Draws the pause screen to the screen"""
+        self.screen.blit(self.pause_overlay, (0, 0))
+        self.screen.blit(self.pause_title, self.pause_title_rect)
+        self.screen.blit(self.pause_hint , self.pause_hint_rect)
+
+    def update_scores(self) -> None:
         """Updates the score, hi-score, and max score images"""
         self._update_score()
         self._update_hi_score()

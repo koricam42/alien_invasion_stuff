@@ -57,13 +57,14 @@ class AlienInvasion:
         # self.alien_fleet.create_fleet() - Removed for now
 
         self.play_button = Button(self, 'Play')
-        self.game_active = False # 
+        self.game_active = False 
+        self.game_paused = False
 
     def run_game(self) -> None:
         """Starts and runs the game loop at a set frame rate"""
         while self.running:
             self._check_events()
-            if self.game_active:
+            if self.game_active and not self.game_paused:
                 self.ship.update()
                 self._update_powerups()
                 self.EnemyArsenal.fire_bullet()
@@ -189,10 +190,11 @@ class AlienInvasion:
         self._reset_level()
         self.ship._center_ship()
         self.game_active = True
+        self.game_paused = False
         pygame.mouse.set_visible(False)
 
     def _update_screen(self) -> None:
-        """Redrawss the screen and ship, then flips it to the new display"""
+        """Redraws the screen and ship, then flips it to the new display"""
         self.screen.blit(self.bg, (0,0))
         self.ship.draw()
         for powerup in self.powerups.sprites():
@@ -204,9 +206,28 @@ class AlienInvasion:
         if not self.game_active:
             self.play_button.draw()
             pygame.mouse.set_visible(True)
+        elif self.game_paused:
+            self.HUD.draw_pause_screen()
+            pygame.mouse.set_visible(True)
 
         pygame.display.flip()
 
+    def _pause_game(self) -> None:
+        """Pauses the game and displays the pause screen"""
+        if self.game_active and not self.game_paused:
+            self.game_paused = True
+            self.ship.moving_right = False
+            self.ship.moving_left = False
+            pygame.mouse.set_visible(True)
+
+    def _pause_toggle(self) -> None:
+        """Toggles the pause state of the game"""
+        if self.game_paused:
+            self.game_paused = False
+            pygame.mouse.set_visible(True)
+        else:
+            self._pause_game()
+            
     def _check_events(self) -> None:
         """Checks for keypresses and game quit events"""
         for event in pygame.event.get():
@@ -221,6 +242,8 @@ class AlienInvasion:
                 self._check_keyup_events(event)
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 self._check_button_clicked()
+            elif event.type == pygame.WINDOWFOCUSLOST:
+                self._pause_game()
 
     def _check_button_clicked(self):
         """Checks if the play button was clicked and restarts the game if so"""
@@ -241,19 +264,22 @@ class AlienInvasion:
 
 
     def _check_keydown_events(self, event) -> None:
-        """Responds to keypresses for movement, game exiting, and firing lasers
+        """Responds to keypresses for movement, game exiting/pausing, and firing lasers
 
         Args:
             event (pygame.event): Pygame keydown event with the pressed key
         """
-        if event.key == pygame.K_RIGHT:
+        if event.key == pygame.K_RIGHT and not self.game_paused:
             self.ship.moving_right = True
-        elif event.key == pygame.K_LEFT:
+        elif event.key == pygame.K_LEFT and not self.game_paused:
             self.ship.moving_left = True
-        elif event.key == pygame.K_SPACE and self.game_active:
+        elif event.key == pygame.K_SPACE and self.game_active and not self.game_paused:
             if self.ship.fire():
                 self.laser_sound.play() 
                 self.laser_sound.fadeout(250)
+
+        elif event.key == pygame.K_p:
+            self._pause_toggle()
 
         elif event.key == pygame.K_q:
             self.running = False

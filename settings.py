@@ -42,7 +42,8 @@ class Settings:
         self.shield_thickness = 3
         self.shield_padding = 8
 
-       
+        self.pause_font_size = 60
+        self.pause_color = (0, 0, 0, 155)  # RGBA may change later to RGB
 
         self.enemy_charge_time = 40
         self.enemy_charge_color = (255, 90, 40)
