@@ -23,6 +23,8 @@ class Alien(Sprite):
             game (AlienInvasion): Reference to the active alien invasion instance
         """
         super().__init__()
+        self.image: pygame.Surface
+        self.rect: pygame.Rect
         self.fleet = fleet
         self.screen = fleet.game.screen
         self.boundaries = fleet.game.screen.get_rect()
@@ -44,7 +46,7 @@ class Alien(Sprite):
 
     def update(self) -> None:
         """Moves the alien horizontally based on fleet speed and direction """
-        temp_speed = self.settings.fleet_speed
+        temp_speed = self.settings.fleet_speed * self.settings.enemy_time_scale
 
         self.x += temp_speed * self.fleet.fleet_direction
         self.rect.x = self.x

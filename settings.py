@@ -56,6 +56,26 @@ class Settings:
         self.hud_spread_color = (255, 215, 0)
         self.hud_inactive_color = (100, 100, 100)
 
+        self.powerup_ring_thickness = 3
+        self.powerup_ring_padding = 4
+        self.powerup_colors = {
+            'spread': self.hud_spread_color,
+            'shield': self.shield_color,
+            'extra_life': (0, 255, 0),
+            'slow_time': (255, 0, 255)
+        }
+
+        self.powerup_weights = {
+            'spread': 38,
+            'shield': 38    ,  
+            'extra_life': 2,
+            'slow_time': 22
+        }
+
+        self.time_slow_duration = self.FPS * 5
+        self.time_slow_scale = 0.5
+
+        self.max_ship_count = 6
         self.button_font_size = 48
         self.HUD_font_size = 20
         self.HUD_padding = 20
@@ -66,6 +86,7 @@ class Settings:
         """Initalizes settings that change throughout the game"""
         self.ship_speed = 5
         self.starting_ship_count = 3
+        self.enemy_time_scale = 1.0
         
         self.bullet_speed = 7
         self.enemy_bullet_speed = 5

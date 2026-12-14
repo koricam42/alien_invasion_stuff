@@ -25,6 +25,8 @@ class Bullet(Sprite):
             y (int): The y coordinate of the bullet.
         """
         super().__init__()
+        self.image: pygame.Surface
+        self.rect: pygame.Rect
         self.screen = game.screen
         self.settings = game.settings
 
@@ -44,7 +46,7 @@ class Bullet(Sprite):
     def update(self) -> None:
         """Moves the bullet up the screen based on currently configured bullet speed
         """
-        self.y -= self.settings.bullet_speed
+        self.y -= self.settings.bullet_speed 
         self.x += self.x_speed
         self.rect.y = self.y
         self.rect.x = self.x
@@ -66,6 +68,8 @@ class EnemyBullet(Sprite):
         """
 
         super().__init__()
+        self.image: pygame.Surface
+        self.rect: pygame.Rect
         self.screen = game.screen
         self.settings = game.settings
 
@@ -79,7 +83,7 @@ class EnemyBullet(Sprite):
     
     def update(self) -> None:
         """Moves the bullet down the screen based on currently configured bullet speed"""
-        self.y += self.settings.enemy_bullet_speed
+        self.y += self.settings.enemy_bullet_speed * self.settings.enemy_time_scale
         self.rect.y = self.y
 
     def draw_bullet(self) -> None:

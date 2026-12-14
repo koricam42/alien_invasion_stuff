@@ -20,15 +20,19 @@ class Powerup(Sprite):
         """Initalizes a powerup at a random point at the top of the screen"""
         super().__init__()
 
+        self.image: pygame.Surface
+        self.rect: pygame.Rect
         self.screen = game.screen
         self.settings = game.settings
-        
-        self.type =  random.choice(['spread', 'shield'])
+
+        types = list(self.settings.powerup_weights.keys())
+        weights = list(self.settings.powerup_weights.values())
+        self.type =  random.choices(types, weights=weights, k=1)[0]
 
         self.image = pygame.image.load(self.settings.powerup_file)
         self.image = pygame.transform.scale(
             self.image, (self.settings.powerup_w, self.settings.powerup_h)
-            )
+            )   
 
         self.rect = self.image.get_rect()
         self.screen_rect = self.screen.get_rect()
@@ -46,3 +50,6 @@ class Powerup(Sprite):
     def draw_powerup(self) -> None:
         """Draws the powerup to the screen"""
         self.screen.blit(self.image, self.rect)
+        color = self.settings.powerup_colors[self.type]
+        radius = ( max(self.rect.width, self.rect.height) // 2 + self.settings.powerup_ring_padding)
+        pygame.draw.circle(self.screen, color, self.rect.center, radius, self.settings.powerup_ring_thickness)

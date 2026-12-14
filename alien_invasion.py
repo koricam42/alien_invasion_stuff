@@ -59,12 +59,14 @@ class AlienInvasion:
         self.play_button = Button(self, 'Play')
         self.game_active = False 
         self.game_paused = False
+        self.slow_timer = 0
 
     def run_game(self) -> None:
         """Starts and runs the game loop at a set frame rate"""
         while self.running:
             self._check_events()
             if self.game_active and not self.game_paused:
+                self._update_slow_timer()
                 self.ship.update()
                 self._update_powerups()
                 self.EnemyArsenal.fire_bullet()
@@ -74,6 +76,14 @@ class AlienInvasion:
                 self._check_collisons()
             self._update_screen()
             self.clock.tick(self.settings.FPS)
+
+    def _update_slow_timer(self) -> None:
+        """Updates the remaining duration of the slow-motion effect."""
+        if self.slow_timer > 0:
+            self.slow_timer -= 1
+            if self.slow_timer == 0:
+                self.settings.enemy_time_scale = 1.0
+                print("Slow-motion effect ended.")
 
     def _update_powerups(self) -> None:
         """Spawns random falling powerups and updates their position"""
@@ -148,6 +158,16 @@ class AlienInvasion:
             if caught_powerup.type == 'shield':
                 self.ship.activate_shield()
                 print("Shield activated!")
+            elif caught_powerup.type == 'extra_life':
+                if self.game_stats.ships_left < self.settings.max_ship_count:
+                    self.game_stats.ships_left += 1
+                    print(f"Extra life obtained! Lives remaining: {self.game_stats.ships_left}")
+                else:
+                    print("You are already at max lives!")
+            elif caught_powerup.type == 'slow_time':
+                self.slow_timer = self.settings.time_slow_duration
+                self.settings.enemy_time_scale = self.settings.time_slow_scale
+                print("Slow-motion effect activated for 5 seconds!")
             else:
                 self.ship.arsenal.fire_mode = caught_powerup.type
                 print(f"You obtained a {caught_powerup.type} ability!")
