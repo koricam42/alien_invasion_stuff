@@ -32,3 +32,5 @@ A customized space invaders style game called alien invasion. For Track 1 this g
 * [Milestone 2 Project Video](https://www.youtube.com/watch?v=xNG-yW2NV2U)
 * [Final Milestone Project Video](https://www.youtube.com/watch?v=gZNw59D4aDk)
 * [True Final Project Video](https://www.youtube.com/watch?v=xZ_uy6onH2Y)
+* [Final Project Slideshow Link](https://docs.google.com/presentation/d/1S_vtgXz-eSGUti-RqPyAFAl9Fmtt9YM4Ajeeu1RA63I/edit?usp=sharing)
+
