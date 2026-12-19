@@ -67,8 +67,8 @@ class Settings:
 
         self.powerup_weights = {
             'spread': 38, 
-            'shield': 38,   
-            'extra_life': 2, 
+            'shield': 38, 
+            'extra_life': 22,
             'slow_time': 22 
         }
 
